@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de Menú según Tipo Sanguíneo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+        .food-card {
+            transition: all 0.3s ease;
+        }
+        .food-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .blood-type-A {
+            border-left: 4px solid #ef4444;
+        }
+        .blood-type-B {
+            border-left: 4px solid #3b82f6;
+        }
+        .blood-type-AB {
+            border-left: 4px solid #8b5cf6;
+        }
+        .blood-type-0 {
+            border-left: 4px solid #10b981;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <div class="container mx-auto px-4 py-12">
+        <!-- Header -->
+        <header class="text-center mb-12">
+            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/783ca8e7-3754-45e8-925e-950982ba1b00.png" alt="Plato saludable con alimentos variados y coloridos organizados artísticamente" class="mx-auto rounded-lg mb-6">
+            <h1 class="text-4xl font-bold text-gray-800 mb-3">Generador de Menú Según tu Tipo Sanguíneo</h1>
+            <p class="text-xl text-gray-600">Basado en la investigación de Alumnos del colegio Santa Ursula</p>
+        </header>
+
+        <!-- Questionnaire Section -->
+        <section class="bg-white rounded-xl shadow-md p-8 mb-12 max-w-3xl mx-auto">
+            <h2 class="text-2xl font-semibold text-gray-800 mb-6">Cuestionario Personalizado</h2>
+            <form id="questionnaire" class="space-y-6">
+                <!-- Blood Type Selection -->
+                <div class="space-y-2">
+                    <label class="block text-lg font-medium text-gray-700">1. Selecciona tu tipo sanguíneo</label>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-3">
+                        <label class="flex items-center space-x-3 p-4 border rounded-lg cursor-pointer hover:bg-gray-50">
+                            <input type="radio" name="bloodType" value="A" class="h-5 w-5 text-red-500" required>
+                            <span class="text-gray-700">Tipo A</span>
+                        </label>
+                        <label class="flex items-center space-x-3 p-4 border rounded-lg cursor-pointer hover:bg-gray-50">
+                            <input type="radio" name="bloodType" value="B" class="h-5 w-5 text-blue-500">
+                            <span class="text-gray-700">Tipo B</span>
+                        </label>
+                        <label class="flex items-center space-x-3 p-4 border rounded-lg cursor-pointer hover:bg-gray-50">
+                            <input type="radio" name="bloodType" value="AB" class="h-5 w-5 text-purple-500">
+                            <span class="text-gray-700">Tipo AB</span>
+                        </label>
+                        <label class="flex items-center space-x-3 p-4 border rounded-lg cursor-pointer hover:bg-gray-50">
+                            <input type="radio" name="bloodType" value="0" class="h-5 w-5 text-green-500">
+                            <span class="text-gray-700">Tipo O</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Metabolism Selection -->
+                <div class="space-y-2">
+                    <label class="block text-lg font-medium text-gray-700">2. Describe tu metabolismo</label>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-3">
+                        <label class="flex items-center space-x-3 p-4 border rounded-lg cursor-pointer hover:bg-gray-50">
+                            <input type="radio" name="metabolism" value="slow" class="h-5 w-5 text-yellow-500" required>
+                            <span class="text-gray-700">Lento</span>
+                        </label>
+                        <label class="flex items-center space-x-3 p-4 border rounded-lg cursor-pointer hover:bg-gray-50">
+                            <input type="radio" name="metabolism" value="normal" class="h-5 w-5 text-blue-500">
+                            <span class="text-gray-700">Normal</span>
+                        </label>
+                        <label class="flex items-center space-x-3 p-4 border rounded-lg cursor-pointer hover:bg-gray-50">
+                            <input type="radio" name="metabolism" value="fast" class="h-5 w-5 text-green-500">
+                            <span class="text-gray-700">Rápido</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Meal Frequency -->
+                <div class="space-y-2">
+                    <label class="block text-lg font-medium text-gray-700">3. ¿Cuántas comidas realizas al día?</label>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-3">
+                        <label class="flex items-center space-x-3 p-4 border rounded-lg cursor-pointer hover:bg-gray-50">
+                            <input type="radio" name="mealFrequency" value="3" class="h-5 w-5 text-indigo-500" required>
+                            <span class="text-gray-700">3 comidas</span>
+                        </label>
+                        <label class="flex items-center space-x-3 p-4 border rounded-lg cursor-pointer hover:bg-gray-50">
+                            <input type="radio" name="mealFrequency" value="4" class="h-5 w-5 text-indigo-500">
+                            <span class="text-gray-700">4 comidas</span>
+                        </label>
+                        <label class="flex items-center space-x-3 p-4 border rounded-lg cursor-pointer hover:bg-gray-50">
+                            <input type="radio" name="mealFrequency" value="5" class="h-5 w-5 text-indigo-500">
+                            <span class="text-gray-700">5 comidas</span>
+                        </label>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full bg-indigo-600 text-white py-3 px-4 rounded-lg hover:bg-indigo-700 transition duration-300 font-medium text-lg">
+                    Generar mi menú personalizado
+                </button>
+            </form>
+        </section>
+
+        <!-- Results Section (Initially hidden) -->
+        <section id="results" class="hidden max-w-5xl mx-auto">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl font-bold text-gray-800 mb-3">Tu Menú Personalizado</h2>
+                <div id="bloodTypeInfo" class="text-xl text-gray-600 mb-6"></div>
+            </div>
+
+            <div id="mealPlan" class="grid gap-6 md:grid-cols-2 lg:grid-cols-3"></div>
+
+            <div class="mt-10 bg-white rounded-xl shadow-md p-8">
+                <h3 class="text-2xl font-semibold text-gray-800 mb-4">Recomendaciones adicionales</h3>
+                <div id="additionalInfo" class="space-y-4 text-gray-700"></div>
+            </div>
+        </section>
+
+        <!-- Diet Info Section -->
+        <section class="mt-16 bg-white rounded-xl shadow-md p-8 max-w-5xl mx-auto">
+            <h2 class="text-2xl font-semibold text-gray-800 mb-6">Información sobre la dieta según tipo sanguíneo</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Type A -->
+                <div class="p-6 border-l-4 border-red-500 bg-gray-50 rounded-r-lg">
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Tipo A</h3>
+                    <p class="text-gray-700 mb-2"><span class="font-semibold">Beneficios:</span> Digestión eficiente de vegetales, adaptado a dietas basadas en plantas.</p>
+                    <p class="text-gray-700 mb-2"><span class="font-semibold">Alimentos recomendados:</span> Frutas, hortalizas, tofu, legumbres, cereales integrales.</p>
+                    <p class="text-gray-700"><span class="font-semibold">Alimentos limitar:</span> Carnes rojas, lácteos enteros, trigo en exceso.</p>
+                </div>
+                
+                <!-- Type B -->
+                <div class="p-6 border-l-4 border-blue-500 bg-gray-50 rounded-r-lg">
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Tipo B</h3>
+                    <p class="text-gray-700 mb-2"><span class="font-semibold">Beneficios:</span> Sistema digestivo versátil, tolera variedad de alimentos.</p>
+                    <p class="text-gray-700 mb-2"><span class="font-semibold">Alimentos recomendados:</span> Frutas, hortalizas, cereales, pescado, lácteos, carne (excepto pollo).</p>
+                    <p class="text-gray-700"><span class="font-semibold">Alimentos limitar:</span> Pollo, maíz, lentejas, cacahuetes.</p>
+                </div>
+                
+                <!-- Type AB -->
+                <div class="p-6 border-l-4 border-purple-500 bg-gray-50 rounded-r-lg">
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Tipo AB</h3>
+                    <p class="text-gray-700 mb-2"><span class="font-semibold">Beneficios:</span> Combinación de fortalezas de tipos A y B.</p>
+                    <p class="text-gray-700 mb-2"><span class="font-semibold">Alimentos recomendados:</span> Hortalizas de hoja verde, tofu, mariscos, lácteos con moderación.</p>
+                    <p class="text-gray-700"><span class="font-semibold">Alimentos limitar:</span> Carnes rojas, semillas, maíz.</p>
+                </div>
+                
+                <!-- Type O -->
+                <div class="p-6 border-l-4 border-green-500 bg-gray-50 rounded-r-lg">
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Tipo O</h3>
+                    <p class="text-gray-700 mb-2"><span class="font-semibold">Beneficios:</span> Digestión eficiente de proteínas animales.</p>
+                    <p class="text-gray-700 mb-2"><span class="font-semibold">Alimentos recomendados:</span> Carnes magras, pescados, aves, frutas, hortalizas.</p>
+                    <p class="text-gray-700"><span class="font-semibold">Alimentos limitar:</span> Granos, legumbres, lácteos, gluten.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Food database by blood type
+        const foodDatabase = {
+            'A': {
+                breakfast: [
+                    'Pan integral con mermelada de frutas + Té verde',
+                    'Batido de frutas con leche de almendras + Avena',
+                    'Tostadas de arroz integral con aguacate + Zumo natural'
+                ],
+                lunch: [
+                    'Ensalada de quinoa con vegetales y tofu + Manzana',
+                    'Sopa de lentejas + Pan integral + Ensalada verde',
+                    'Arroz integral con verduras al vapor + Pescado blanco'
+                ],
+                dinner: [
+                    'Crema de calabaza + Tortilla de espinacas',
+                    'Pasta integral con salsa de tomate y albahaca + Ensalada',
+                    'Puré de verduras + Hamburguesa vegetal'
+                ],
+                snacks: [
+                    'Fruta fresca',
+                    'Yogur vegetal con semillas',
+                    'Frutos secos (almendras, nueces)',
+                    'Hummus con palitos de zanahoria'
+                ]
+            },
+            'B': {
+                breakfast: [
+                    'Yogur con granola y frutas + Infusión',
+                    'Huevos revueltos con espinacas + Pan integral',
+                    'Smoothie de frutas con leche + Avena'
+                ],
+                lunch: [
+                    'Pescado al horno con verduras + Arroz basmati',
+                    'Ensalada César con pollo (limitado) + Fruta',
+                    'Lasaña de carne con ensalada verde'
+                ],
+                dinner: [
+                    'Crema de brócoli + Tortilla de setas',
+                    'Salmón a la plancha con espárragos',
+                    'Estofado de cordero con patatas'
+                ],
+                snacks: [
+                    'Fruta fresca',
+                    'Queso con galletas integrales',
+                    'Frutos secos',
+                    'Batido de proteínas'
+                ]
+            },
+            'AB': {
+                breakfast: [
+                    'Tofu revuelto con pan integral + Zumo de arándanos',
+                    'Yogur con muesli y frutos rojos + Té verde',
+                    'Batido de proteína vegetal + Tostadas integrales'
+                ],
+                lunch: [
+                    'Ensalada de quinoa con atún + Sopa de miso',
+                    'Pasta integral con salmón y espinacas',
+                    'Hamburguesa de lentejas con ensalada'
+                ],
+                dinner: [
+                    'Sopa de verduras + Tortilla de coliflor',
+                    'Pescado al vapor con brócoli',
+                    'Revuelto de tofu con setas'
+                ],
+                snacks: [
+                    'Fruta fresca',
+                    'Yogur con semillas',
+                    'Barritas de cereales',
+                    'Hummus con vegetales'
+                ]
+            },
+            '0': {
+                breakfast: [
+                    'Huevos revueltos con espinacas + Pavo + Fruta',
+                    'Batido proteico con leche de almendras + Frutos secos',
+                    'Tortilla de champiñones + Jugo de naranja'
+                ],
+                lunch: [
+                    'Carne magra a la plancha con ensalada variada',
+                    'Pescado azul con brócoli al vapor + Quinoa',
+                    'Pechuga de pollo con puré de calabaza'
+                ],
+                dinner: [
+                    'Ternera con espárragos',
+                    'Sopa de pescado + Ensalada verde',
+                    'Hamburguesa de carne con aguacate'
+                ],
+                snacks: [
+                    'Fruta fresca',
+                    'Jamón de pavo con palitos de apio',
+                    'Frutos secos',
+                    'Yogur griego'
+                ]
+            }
+        };
+
+        // Additional recommendations by blood type
+        const recommendations = {
+            'A': {
+                benefits: 'Tu sistema digestivo procesa mejor los vegetales. Reduce el estrés con actividades relajantes como yoga o meditación.',
+                avoid: 'Evita carnes rojas y lácteos que pueden ralentizar tu metabolismo. Reduce el consumo de trigo y pan blanco.',
+                exercise: 'Ejercicios moderados como caminar, nadar o yoga son ideales para ti.'
+            },
+            'B': {
+                benefits: 'Tienes un sistema digestivo versátil. Benefíciate de la variedad pero con equilibrio.',
+                avoid: 'Evita el pollo, maíz, lentejas y cacahuetes que pueden afectar tu metabolismo.',
+                exercise: 'Mezcla actividades físicas como tenis, caminatas y ejercicios de fuerza.'
+            },
+            'AB': {
+                benefits: 'Tienes características de los tipos A y B. Tu sistema inmunológico es sensible, cuídalo.',
+                avoid: 'Limita carnes rojas, semillas y maíz. Vigila las porciones de lácteos y mariscos.',
+                exercise: 'Combina ejercicios calmantes como yoga con actividades cardiovasculares moderadas.'
+            },
+            '0': {
+                benefits: 'Tu cuerpo procesa bien las proteínas animales. Benefíciate de ejercicio intenso regular.',
+                avoid: 'Limita granos, legumbres y lácteos que pueden causar inflamación.',
+                exercise: 'Ejercicio intenso como correr, crossfit o deportes competitivos son ideales.'
+            }
+        };
+
+        // Metabolism factors
+        const metabolismFactors = {
+            slow: { servings: 0.8, calorieAdjustment: -15, message: 'Foco en porciones moderadas y alimentos fáciles de digerir.' },
+            normal: { servings: 1.0, calorieAdjustment: 0, message: 'Mantén un equilibrio en tus porciones y frecuencia de comidas.' },
+            fast: { servings: 1.2, calorieAdjustment: 15, message: 'Aumenta ligeramente las porciones y consume snacks saludables entre comidas.' }
+        };
+
+        document.getElementById('questionnaire').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const bloodType = document.querySelector('input[name="bloodType"]:checked').value;
+            const metabolism = document.querySelector('input[name="metabolism"]:checked').value;
+            const mealFrequency = parseInt(document.querySelector('input[name="mealFrequency"]:checked').value);
+            
+            // Generate meal plan
+            generateMealPlan(bloodType, metabolism, mealFrequency);
+            
+            // Show results
+            document.getElementById('results').classList.remove('hidden');
+            document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        function generateMealPlan(bloodType, metabolism, frequency) {
+            const meals = foodDatabase[bloodType];
+            const meta = metabolismFactors[metabolism];
+            const mealPlanContainer = document.getElementById('mealPlan');
+            
+            // Clear previous content
+            mealPlanContainer.innerHTML = '';
+            
+            // Set blood type info
+            document.getElementById('bloodTypeInfo').innerHTML = `
+                Tipo sanguíneo <span class="font-bold ${getBloodTypeClass(bloodType)}">${bloodType}</span> • 
+                Metabolismo <span class="font-bold">${getMetabolismLabel(metabolism)}</span> • 
+                ${frequency} comidas diarias
+            `;
+            
+            // Generate meal cards based on frequency
+            if (frequency >= 3) {
+                // Breakfast
+                createMealCard('Desayuno', meals.breakfast, meta);
+                
+                // Lunch
+                createMealCard('Almuerzo', meals.lunch, meta);
+                
+                // Dinner
+                createMealCard('Cena', meals.dinner, meta);
+            }
+            
+            if (frequency >= 4) {
+                // Mid-morning snack
+                createMealCard('Media Mañana', meals.snacks, meta);
+            }
+            
+            if (frequency >= 5) {
+                // Afternoon snack
+                createMealCard('Media Tarde', meals.snacks, meta);
+            }
+            
+            // Add additional recommendations
+            setAdditionalInfo(bloodType, metabolism);
+        }
+        
+        function createMealCard(mealName, options, meta) {
+            const mealPlanContainer = document.getElementById('mealPlan');
+            const bloodType = document.querySelector('input[name="bloodType"]:checked').value;
+            
+            // Randomly select an option from the array
+            const selectedOption = options[Math.floor(Math.random() * options.length)];
+            
+            // Create card element
+            const card = document.createElement('div');
+            card.className = `food-card bg-white rounded-xl shadow-md overflow-hidden ${getBloodTypeClass(bloodType)} p-6`;
+            card.innerHTML = `
+                <div class="flex items-center mb-4">
+                    <h3 class="text-xl font-semibold text-gray-800">${mealName}</h3>
+                </div>
+                <p class="text-gray-700 mb-3">${selectedOption}</p>
+                <p class="text-sm text-gray-500">${getPortionAdvice(meta)}</p>
+            `;
+            
+            // Add fade-in animation
+            card.classList.add('fade-in');
+            card.style.animationDelay = `${mealPlanContainer.children.length * 0.1}s`;
+            
+            mealPlanContainer.appendChild(card);
+        }
+        
+        function setAdditionalInfo(bloodType, metabolism) {
+            const infoContainer = document.getElementById('additionalInfo');
+            const rec = recommendations[bloodType];
+            const meta = metabolismFactors[metabolism];
+            
+            infoContainer.innerHTML = `
+                <div class="p-4 bg-${getBloodTypeColor(bloodType)}-50 rounded-lg">
+                    <h4 class="font-bold text-gray-800 mb-2">Beneficios para tipo ${bloodType}:</h4>
+                    <p>${rec.benefits}</p>
+                </div>
+                <div class="p-4 bg-yellow-50 rounded-lg">
+                    <h4 class="font-bold text-gray-800 mb-2">Alimentos a limitar:</h4>
+                    <p>${rec.avoid}</p>
+                </div>
+                <div class="p-4 bg-green-50 rounded-lg">
+                    <h4 class="font-bold text-gray-800 mb-2">Tipo de ejercicio recomendado:</h4>
+                    <p>${rec.exercise}</p>
+                </div>
+                <div class="p-4 bg-blue-50 rounded-lg">
+                    <h4 class="font-bold text-gray-800 mb-2">Recomendaciones por metabolismo ${getMetabolismLabel(metabolism)}:</h4>
+                    <p>${meta.message}</p>
+                </div>
+            `;
+        }
+        
+        function getBloodTypeClass(bloodType) {
+            const classes = {
+                'A': 'blood-type-A',
+                'B': 'blood-type-B',
+                'AB': 'blood-type-AB',
+                '0': 'blood-type-0'
+            };
+            return classes[bloodType];
+        }
+        
+        function getBloodTypeColor(bloodType) {
+            const colors = {
+                'A': 'red',
+                'B': 'blue',
+                'AB': 'purple',
+                '0': 'green'
+            };
+            return colors[bloodType];
+        }
+        
+        function getMetabolismLabel(metabolism) {
+            const labels = {
+                'slow': 'Lento',
+                'normal': 'Normal',
+                'fast': 'Rápido'
+            };
+            return labels[metabolism];
+        }
+        
+        function getPortionAdvice(meta) {
+            if (meta.servings === 0.8) return 'Cantidad recomendada: Porciones moderadas';
+            if (meta.servings === 1.0) return 'Cantidad recomendada: Porciones estándar';
+            if (meta.servings === 1.2) return 'Cantidad recomendada: Porciones más abundantes';
+        }
+    </script>
+</body>
+</html>
+
